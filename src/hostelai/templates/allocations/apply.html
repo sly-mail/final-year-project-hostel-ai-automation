@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Apply for Room - TAU Hostel Portal{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <a href="{{ url_for('allocations.my_allocation') }}" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Back to My Allocation
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card shadow-lg">
+            <div class="card-header bg-primary text-white">
+                <h2 class="mb-0"><i class="bi bi-plus-circle"></i> Apply for Room Allocation</h2>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('allocations.submit_allocation') }}">
+                    <div class="mb-3">
+                        <label for="hostel_id" class="form-label"><strong>Select Hostel</strong></label>
+                        <select class="form-select form-select-lg" id="hostel_id" name="hostel_id" required>
+                            <option value="">-- Choose a Hostel --</option>
+                            {% for hostel in hostels %}
+                            <option value="{{ hostel.id }}">
+                                {{ hostel.name }} - {{ hostel.gender }} ({{ hostel.campus }})
+                            </option>
+                            {% endfor %}
+                        </select>
+                        <small class="form-text text-muted">Select your preferred hostel</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="academic_year" class="form-label"><strong>Academic Year</strong></label>
+                        <input type="text" class="form-control form-control-lg" id="academic_year" 
+                               name="academic_year" placeholder="e.g., 2023/2024" required>
+                        <small class="form-text text-muted">Enter the academic year in format YYYY/YYYY</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="semester" class="form-label"><strong>Semester</strong></label>
+                        <select class="form-select form-select-lg" id="semester" name="semester" required>
+                            <option value="">-- Choose Semester --</option>
+                            <option value="Fall">Fall</option>
+                            <option value="Spring">Spring</option>
+                            <option value="Rain Semester">Rain Semester</option>
+                            <option value="Dry Semester">Dry Semester</option>
+                        </select>
+                        <small class="form-text text-muted">Select the semester for allocation</small>
+                    </div>
+
+                    <hr>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-check"></i> Submit Application
+                        </button>
+                        <a href="{{ url_for('hostels.list_hostels') }}" class="btn btn-secondary btn-lg">
+                            <i class="bi bi-arrow-left"></i> Back to Hostels
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

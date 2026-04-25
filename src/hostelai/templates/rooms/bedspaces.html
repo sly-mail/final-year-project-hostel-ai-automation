@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Bedspaces - {{ room.name }} - TAU Hostel Portal{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <a href="{{ url_for('rooms.room_detail', room_id=room.id) }}" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Back to Room
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card shadow-lg">
+            <div class="card-header bg-primary text-white">
+                <h2 class="mb-0"><i class="bi bi-bed"></i> Bedspaces in {{ room.name }}</h2>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    {% for bed_info in bedspaces %}
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card {% if bed_info.status == 'Available' %}border-success{% else %}border-danger{% endif %}">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ bed_info.bedspace.name }}</h5>
+                                <p class="card-text">
+                                    <strong>Bunk ID:</strong> {{ bed_info.bedspace.bunk_id }}
+                                </p>
+                                <p class="card-text">
+                                    <strong>Status:</strong>
+                                    {% if bed_info.status == 'Available' %}
+                                    <span class="badge bg-success">Available</span>
+                                    {% else %}
+                                    <span class="badge bg-danger">Occupied</span>
+                                    {% endif %}
+                                </p>
+                                {% if bed_info.allocated_to %}
+                                <p class="card-text text-muted small">
+                                    <strong>Allocated to:</strong> {{ bed_info.allocated_to.name }}
+                                </p>
+                                {% endif %}
+                            </div>
+                            <div class="card-footer bg-light">
+                                {% if bed_info.status == 'Available' %}
+                                <a href="{{ url_for('allocations.apply_allocation') }}" class="btn btn-sm btn-success w-100">
+                                    <i class="bi bi-check"></i> Reserve
+                                </a>
+                                {% else %}
+                                <button class="btn btn-sm btn-secondary w-100" disabled>
+                                    <i class="bi bi-lock"></i> Occupied
+                                </button>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

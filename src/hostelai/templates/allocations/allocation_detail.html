@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Allocation Details - TAU Hostel Portal{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <a href="{{ url_for('allocations.list_allocations') }}" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Back to Allocations
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card shadow-lg">
+            <div class="card-header bg-primary text-white">
+                <h2 class="mb-0"><i class="bi bi-credit-card-2-back"></i> Allocation Details</h2>
+            </div>
+            <div class="card-body">
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <h5>Student Information</h5>
+                        <ul class="list-unstyled">
+                            <li><strong>Name:</strong> {{ allocation.user.name }}</li>
+                            <li><strong>Matric:</strong> {{ allocation.user.matric_number }}</li>
+                            <li><strong>Email:</strong> {{ allocation.user.email }}</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Room Information</h5>
+                        <ul class="list-unstyled">
+                            <li><strong>Hostel:</strong> {{ allocation.hostel.name }}</li>
+                            <li><strong>Room:</strong> {{ allocation.room.name }}</li>
+                            <li><strong>Bedspace:</strong> {{ allocation.bedspace.name if allocation.bedspace else 'N/A' }}</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <hr>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>Academic Term</h5>
+                        <ul class="list-unstyled">
+                            <li><strong>Academic Year:</strong> {{ allocation.academic_year }}</li>
+                            <li><strong>Semester:</strong> {{ allocation.semester }}</li>
+                            <li><strong>Session:</strong> {{ allocation.academic_session }}</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Transaction Details</h5>
+                        <ul class="list-unstyled">
+                            <li><strong>Transaction ID:</strong> <code>{{ allocation.transaction_id }}</code></li>
+                            <li><strong>Date:</strong> {{ allocation.transaction_date.strftime('%Y-%m-%d %H:%M') if allocation.transaction_date else 'N/A' }}</li>
+                            <li><strong>Available Beds:</strong> {{ allocation.available_bedspaces }}</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-lg">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Status</h5>
+            </div>
+            <div class="card-body text-center">
+                <i class="bi bi-check-circle display-1 text-success mb-3"></i>
+                <p class="fs-5"><strong>Active Allocation</strong></p>
+                <p class="text-muted">This allocation is currently active.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

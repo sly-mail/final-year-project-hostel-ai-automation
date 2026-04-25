@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Allocations - {{ hostel.name }} - TAU Hostel Portal{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <a href="{{ url_for('hostels.hostel_detail', hostel_id=hostel.id) }}" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Back to Hostel
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card shadow-lg mb-4">
+            <div class="card-header bg-primary text-white">
+                <h2 class="mb-0"><i class="bi bi-credit-card-2-back"></i> Allocations in {{ hostel.name }}</h2>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info" role="alert">
+                    <strong>Total Allocations:</strong> {{ total_allocations }}
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Matric Number</th>
+                                <th>Room</th>
+                                <th>Academic Year</th>
+                                <th>Semester</th>
+                                <th>Transaction ID</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for allocation in allocations %}
+                            <tr>
+                                <td>{{ allocation.user.name if allocation.user else 'N/A' }}</td>
+                                <td>{{ allocation.user.matric_number if allocation.user else 'N/A' }}</td>
+                                <td>{{ allocation.room.name if allocation.room else 'N/A' }}</td>
+                                <td>{{ allocation.academic_year }}</td>
+                                <td>{{ allocation.semester }}</td>
+                                <td><code>{{ allocation.transaction_id }}</code></td>
+                                <td>
+                                    <a href="{{ url_for('allocations.allocation_detail', allocation_id=allocation.id) }}" class="btn btn-sm btn-primary">
+                                        <i class="bi bi-eye"></i> View
+                                    </a>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="7" class="text-center text-muted">
+                                    No allocations found for this hostel.
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

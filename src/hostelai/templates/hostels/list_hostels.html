@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Hostels - TAU Hostel Portal{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><i class="bi bi-building"></i> Available Hostels</h1>
+</div>
+
+<div class="row g-4 mb-5">
+    {% for hostel in hostels %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card shadow-lg h-100 border-0 hostel-card">
+            <div class="card-header bg-primary text-white">
+                <h3 class="card-title mb-0">{{ hostel.name }}</h3>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <p><strong><i class="bi bi-geo-alt"></i> Location:</strong> {{ hostel.campus }}</p>
+                    <p><strong><i class="bi bi-people"></i> Gender:</strong> <span class="badge bg-info">{{ hostel.gender }}</span></p>
+                    <p><strong><i class="bi bi-door-closed"></i> Floors:</strong> {{ hostel.floors }}</p>
+                    <p><strong><i class="bi bi-door-open"></i> Room Range:</strong> {{ hostel.room_start }} - {{ hostel.room_end }}</p>
+                </div>
+                <div class="progress mb-3">
+                    <div class="progress-bar bg-success" role="progressbar" 
+                         style="width: {{ (hostel.occupied_rooms|length) / hostel.room_capacity * 100 }}%"
+                         aria-valuenow="{{ (hostel.occupied_rooms|length) / hostel.room_capacity * 100 }}" 
+                         aria-valuemin="0" aria-valuemax="100">
+                    </div>
+                </div>
+                <p class="text-muted small">
+                    <strong>Occupancy:</strong> {{ hostel.occupied_rooms|length }} / {{ hostel.room_capacity }} rooms
+                </p>
+            </div>
+            <div class="card-footer bg-light">
+                <a href="{{ url_for('hostels.hostel_detail', hostel_id=hostel.id) }}" class="btn btn-primary btn-sm">
+                    <i class="bi bi-eye"></i> View Details
+                </a>
+                <a href="{{ url_for('hostels.hostel_rooms', hostel_id=hostel.id) }}" class="btn btn-info btn-sm">
+                    <i class="bi bi-door-closed"></i> Rooms
+                </a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12">
+        <div class="alert alert-info text-center">
+            <i class="bi bi-info-circle"></i> No hostels available at the moment.
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

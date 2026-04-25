@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Home - TAU Hostel Portal{% endblock %}
+
+{% block content %}
+<div class="text-center mb-5">
+    <i class="bi bi-university display-1 text-primary mb-4"></i>
+    <h1 class="display-4 fw-bold mb-3">Thomas Adewumi Hostel Management System</h1>
+    <p class="lead mb-4">Welcome to the official portal for Thomas Adewumi University hostel allocation and management.</p>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 shadow-lg border-0">
+                <div class="card-body text-center p-5">
+                    <i class="bi bi-box-arrow-in-right display-4 text-primary mb-3"></i>
+                    <h3>Student Login</h3>
+                    <p>Access your dashboard, room allocation, maintenance reports and more.</p>
+                    <a href="{{ url_for('auth.login') }}" class="btn btn-primary btn-lg px-5">Login Now</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-lg border-0">
+                <div class="card-body text-center p-5">
+                    <i class="bi bi-person-plus display-4 text-success mb-3"></i>
+                    <h3>New Registration</h3>
+                    <p>Create your account to apply for hostel accommodation.</p>
+                    <a href="{{ url_for('auth.register') }}" class="btn btn-success btn-lg px-5">Register</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-lg border-0">
+                <div class="card-body text-center p-5">
+                    <i class="bi bi-info-circle display-4 text-info mb-3"></i>
+                    <h3>About</h3>
+                    <p>Learn more about our hostel facilities and allocation process.</p>
+                    <a href="#" class="btn btn-info btn-lg px-5">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

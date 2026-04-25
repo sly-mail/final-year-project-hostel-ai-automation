@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}{{ hostel.name }} - TAU Hostel Portal{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <a href="{{ url_for('hostels.list_hostels') }}" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Back to Hostels
+        </a>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-8">
+        <div class="card shadow-lg mb-4">
+            <div class="card-header bg-primary text-white">
+                <h2 class="mb-0"><i class="bi bi-building"></i> {{ hostel.name }}</h2>
+            </div>
+            <div class="card-body">
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <h5>Basic Information</h5>
+                        <ul class="list-unstyled">
+                            <li><strong>Campus:</strong> {{ hostel.campus }}</li>
+                            <li><strong>Gender Designation:</strong> <span class="badge bg-info">{{ hostel.gender }}</span></li>
+                            <li><strong>Number of Floors:</strong> {{ hostel.floors }}</li>
+                            <li><strong>Total Rooms:</strong> {{ hostel.room_capacity }}</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Room Range</h5>
+                        <p class="display-6">{{ hostel.room_start }} - {{ hostel.room_end }}</p>
+                    </div>
+                </div>
+
+                <hr>
+
+                <h5>Occupancy Status</h5>
+                <div class="progress mb-3" style="height: 25px;">
+                    <div class="progress-bar bg-success" role="progressbar" 
+                         style="width: {{ (occupied_count / total_rooms * 100)|round(1) }}%"
+                         aria-valuenow="{{ (occupied_count / total_rooms * 100)|round(1) }}" 
+                         aria-valuemin="0" aria-valuemax="100">
+                        {{ (occupied_count / total_rooms * 100)|round(1) }}%
+                    </div>
+                </div>
+
+                <div class="row text-center">
+                    <div class="col-md-3">
+                        <h6>Total Rooms</h6>
+                        <p class="fs-4 fw-bold">{{ total_rooms }}</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h6>Occupied</h6>
+                        <p class="fs-4 fw-bold text-success">{{ occupied_count }}</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h6>Available</h6>
+                        <p class="fs-4 fw-bold text-info">{{ available_count }}</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h6>Occupancy Rate</h6>
+                        <p class="fs-4 fw-bold">{{ ((occupied_count / total_rooms * 100)|round(1)) if total_rooms > 0 else 0 }}%</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer bg-light">
+                <a href="{{ url_for('hostels.hostel_rooms', hostel_id=hostel.id) }}" class="btn btn-primary">
+                    <i class="bi bi-door-closed"></i> View Rooms
+                </a>
+                <a href="{{ url_for('hostels.hostel_availability', hostel_id=hostel.id) }}" class="btn btn-info">
+                    <i class="bi bi-pie-chart"></i> Availability Stats
+                </a>
+                <a href="{{ url_for('maintenance.hostel_maintenance', hostel_id=hostel.id) }}" class="btn btn-warning">
+                    <i class="bi bi-tools"></i> Maintenance Reports
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-lg mb-4">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Quick Actions</h5>
+            </div>
+            <div class="card-body d-grid gap-2">
+                <a href="{{ url_for('allocations.apply_allocation') }}" class="btn btn-primary">
+                    <i class="bi bi-cursor"></i> Apply for Room
+                </a>
+                <a href="{{ url_for('hostels.hostel_availability', hostel_id=hostel.id) }}" class="btn btn-info">
+                    <i class="bi bi-graph-up"></i> View Statistics
+                </a>
+                <a href="{{ url_for('feedback.submit_feedback') }}" class="btn btn-secondary">
+                    <i class="bi bi-chat"></i> Send Feedback
+                </a>
+            </div>
+        </div>
+
+        <div class="card shadow-lg">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">Statistics</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled">
+                    <li class="mb-2">
+                        <i class="bi bi-person"></i> <strong>Residents:</strong>
+                        <span class="float-end badge bg-primary">{{ occupied_count }}</span>
+                    </li>
+                    <li class="mb-2">
+                        <i class="bi bi-door-open"></i> <strong>Empty Rooms:</strong>
+                        <span class="float-end badge bg-success">{{ available_count }}</span>
+                    </li>
+                    <li class="mb-2">
+                        <i class="bi bi-percent"></i> <strong>Occupancy:</strong>
+                        <span class="float-end badge bg-warning">{{ ((occupied_count / total_rooms * 100)|round(1)) if total_rooms > 0 else 0 }}%</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

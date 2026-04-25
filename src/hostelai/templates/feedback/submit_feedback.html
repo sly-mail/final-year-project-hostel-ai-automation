@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Submit Feedback - TAU Hostel Portal{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <a href="{{ url_for('feedback.my_feedback') }}" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Back to My Feedback
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card shadow-lg">
+            <div class="card-header bg-primary text-white">
+                <h2 class="mb-0"><i class="bi bi-chat-left-quote"></i> Submit Feedback</h2>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('feedback.submit_feedback') }}">
+                    <div class="mb-3">
+                        <label for="hostel_id" class="form-label"><strong>Select Hostel</strong></label>
+                        <select class="form-select form-select-lg" id="hostel_id" name="hostel_id" required>
+                            <option value="">-- Choose a Hostel --</option>
+                            {% for hostel in hostels %}
+                            <option value="{{ hostel.id }}">{{ hostel.name }} ({{ hostel.campus }})</option>
+                            {% endfor %}
+                        </select>
+                        <small class="form-text text-muted">Select the hostel about which you want to provide feedback</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="feedback_text" class="form-label"><strong>Your Feedback</strong></label>
+                        <textarea class="form-control" id="feedback_text" name="feedback_text" 
+                                  rows="6" placeholder="Please provide your detailed feedback about the hostel facilities, services, or any suggestions for improvement..."
+                                  required></textarea>
+                        <small class="form-text text-muted">Provide constructive feedback to help us improve our services (min 20 characters)</small>
+                    </div>
+
+                    <hr>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-send"></i> Submit Feedback
+                        </button>
+                        <a href="{{ url_for('feedback.my_feedback') }}" class="btn btn-secondary btn-lg">
+                            <i class="bi bi-arrow-left"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer bg-light">
+                <small class="text-muted">
+                    <i class="bi bi-info-circle"></i> Your feedback is important to us and helps improve the hostel experience.
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

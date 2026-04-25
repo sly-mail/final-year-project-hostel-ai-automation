@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}Maintenance Statistics - TAU Hostel Portal{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h1><i class="bi bi-graph-up"></i> Maintenance Statistics</h1>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card shadow-lg text-center">
+            <div class="card-body">
+                <i class="bi bi-file-earmark-check display-4 text-primary"></i>
+                <h6 class="card-title mt-3">Total Reports</h6>
+                <p class="display-5 fw-bold">{{ stats.total_reports }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-lg text-center">
+            <div class="card-body">
+                <i class="bi bi-clock display-4 text-warning"></i>
+                <h6 class="card-title mt-3">Pending</h6>
+                <p class="display-5 fw-bold text-warning">{{ stats.pending }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-lg text-center">
+            <div class="card-body">
+                <i class="bi bi-play-circle display-4 text-info"></i>
+                <h6 class="card-title mt-3">In Progress</h6>
+                <p class="display-5 fw-bold text-info">{{ stats.in_progress }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-lg text-center">
+            <div class="card-body">
+                <i class="bi bi-check-circle display-4 text-success"></i>
+                <h6 class="card-title mt-3">Resolved</h6>
+                <p class="display-5 fw-bold text-success">{{ stats.resolved }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card shadow-lg">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Resolution Rate</h5>
+            </div>
+            <div class="card-body">
+                <div class="progress mb-3" style="height: 40px;">
+                    <div class="progress-bar progress-bar-striped progress-bar-animated bg-success" role="progressbar" 
+                         style="width: {{ stats.resolution_rate|replace('%', '') }}%"
+                         aria-valuenow="{{ stats.resolution_rate|replace('%', '') }}" 
+                         aria-valuemin="0" aria-valuemax="100">
+                        {{ stats.resolution_rate }}
+                    </div>
+                </div>
+                <p class="text-muted text-center">
+                    {{ stats.resolved }} out of {{ stats.total_reports }} reports resolved
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-lg">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">Overview</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled">
+                    <li class="mb-2">
+                        <strong><i class="bi bi-file-text"></i> Total:</strong>
+                        <span class="float-end fw-bold">{{ stats.total_reports }}</span>
+                    </li>
+                    <li class="mb-2">
+                        <strong><i class="bi bi-clock"></i> Pending:</strong>
+                        <span class="float-end fw-bold text-warning">{{ stats.pending }}</span>
+                    </li>
+                    <li class="mb-2">
+                        <strong><i class="bi bi-play"></i> In Progress:</strong>
+                        <span class="float-end fw-bold text-info">{{ stats.in_progress }}</span>
+                    </li>
+                    <li>
+                        <strong><i class="bi bi-check"></i> Resolved:</strong>
+                        <span class="float-end fw-bold text-success">{{ stats.resolved }}</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

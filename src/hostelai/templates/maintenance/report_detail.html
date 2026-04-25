@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Report Details - TAU Hostel Portal{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <a href="{{ url_for('maintenance.list_maintenance') }}" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Back to Reports
+        </a>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-8">
+        <div class="card shadow-lg">
+            <div class="card-header bg-primary text-white">
+                <h2 class="mb-0"><i class="bi bi-tools"></i> Report Details</h2>
+            </div>
+            <div class="card-body">
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <h5>Report Information</h5>
+                        <ul class="list-unstyled">
+                            <li><strong>Complaint ID:</strong> <code>{{ report.complaint_id }}</code></li>
+                            <li><strong>Status:</strong> 
+                                {% if report.status == 'pending' %}
+                                <span class="badge bg-warning">Pending</span>
+                                {% elif report.status == 'in progress' %}
+                                <span class="badge bg-info">In Progress</span>
+                                {% else %}
+                                <span class="badge bg-success">Resolved</span>
+                                {% endif %}
+                            </li>
+                            <li><strong>Reported Date:</strong> {{ report.reported_date.strftime('%Y-%m-%d %H:%M') if report.reported_date else 'N/A' }}</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Location</h5>
+                        <ul class="list-unstyled">
+                            <li><strong>Room:</strong> {{ report.room.name if report.room else 'N/A' }}</li>
+                            <li><strong>Hostel:</strong> {{ report.hostel.name if report.hostel else 'N/A' }}</li>
+                            <li><strong>Campus:</strong> {{ report.hostel.campus if report.hostel else 'N/A' }}</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <hr>
+
+                <h5>Issue Description</h5>
+                <div class="alert alert-light border">
+                    {{ report.issue_description }}
+                </div>
+
+                <hr>
+
+                <h5>Technician Information</h5>
+                <div class="row">
+                    <div class="col-md-6">
+                        <ul class="list-unstyled">
+                            <li><strong>Assigned Technician:</strong> {{ report.technician_name or 'Not yet assigned' }}</li>
+                            <li><strong>Technician Contact:</strong> {{ report.technician_contact or 'N/A' }}</li>
+                            <li><strong>Technician Status:</strong> {{ report.technician_status or 'N/A' }}</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul class="list-unstyled">
+                            <li><strong>Reported By:</strong> {{ report.student.name if report.student else 'N/A' }}</li>
+                            <li><strong>Resolution Date:</strong> {{ report.resolution_date.strftime('%Y-%m-%d') if report.resolution_date else 'Not resolved yet' }}</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-lg">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">Status Timeline</h5>
+            </div>
+            <div class="card-body">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-marker bg-primary"></div>
+                        <div class="timeline-content">
+                            <p><strong>Reported</strong></p>
+                            <small class="text-muted">{{ report.reported_date.strftime('%Y-%m-%d %H:%M') if report.reported_date else 'N/A' }}</small>
+                        </div>
+                    </div>
+                    {% if report.status != 'pending' %}
+                    <div class="timeline-item">
+                        <div class="timeline-marker bg-warning"></div>
+                        <div class="timeline-content">
+                            <p><strong>In Progress</strong></p>
+                            <small class="text-muted">Technician assigned</small>
+                        </div>
+                    </div>
+                    {% endif %}
+                    {% if report.status == 'resolved' %}
+                    <div class="timeline-item">
+                        <div class="timeline-marker bg-success"></div>
+                        <div class="timeline-content">
+                            <p><strong>Resolved</strong></p>
+                            <small class="text-muted">{{ report.resolution_date.strftime('%Y-%m-%d %H:%M') if report.resolution_date else 'N/A' }}</small>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

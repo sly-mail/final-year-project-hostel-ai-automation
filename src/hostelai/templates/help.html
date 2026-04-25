@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+
+{% block title %}Help & Support - TAU Hostel Portal{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-10 mx-auto">
+        <div class="card shadow-lg">
+            <div class="card-header bg-primary text-white">
+                <h1 class="mb-0"><i class="bi bi-question-circle"></i> Help & Support</h1>
+            </div>
+            <div class="card-body">
+                <h3>Frequently Asked Questions</h3>
+
+                <div class="accordion" id="faqAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" 
+                                    data-bs-target="#faq1" aria-expanded="true">
+                                How do I apply for room allocation?
+                            </button>
+                        </h2>
+                        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                To apply for room allocation, follow these steps:
+                                <ol>
+                                    <li>Log in to your account</li>
+                                    <li>Go to "My Allocation" in the dashboard</li>
+                                    <li>Click "Apply for Room"</li>
+                                    <li>Select your preferred hostel</li>
+                                    <li>Enter your academic year and semester</li>
+                                    <li>Submit your application</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+                                    data-bs-target="#faq2">
+                                How can I view available rooms?
+                            </button>
+                        </h2>
+                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                You can view available rooms by:
+                                <ol>
+                                    <li>Navigating to the "Hostels" section</li>
+                                    <li>Selecting a specific hostel</li>
+                                    <li>Clicking "View Rooms" to see all rooms and their availability</li>
+                                    <li>Rooms with green badges are available</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+                                    data-bs-target="#faq3">
+                                How do I report a maintenance issue?
+                            </button>
+                        </h2>
+                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                To report a maintenance issue:
+                                <ol>
+                                    <li>Go to "Maintenance" in the navigation menu</li>
+                                    <li>Click "Report Issue"</li>
+                                    <li>Select your room and describe the issue in detail</li>
+                                    <li>Submit the report</li>
+                                    <li>Track your report status in "My Reports"</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+                                    data-bs-target="#faq4">
+                                How can I provide feedback about my hostel?
+                            </button>
+                        </h2>
+                        <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                To provide feedback:
+                                <ol>
+                                    <li>Click on "Feedback" in the navigation menu</li>
+                                    <li>Click "Submit Feedback"</li>
+                                    <li>Select your hostel</li>
+                                    <li>Write your detailed feedback or suggestions</li>
+                                    <li>Submit your feedback</li>
+                                </ol>
+                                Your feedback helps us improve our services!
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+                                    data-bs-target="#faq5">
+                                What if I have issues logging in?
+                            </button>
+                        </h2>
+                        <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                If you have login issues:
+                                <ul>
+                                    <li>Ensure you're using the correct email address</li>
+                                    <li>Check that your password is correct (case-sensitive)</li>
+                                    <li>Clear your browser cache and try again</li>
+                                    <li>Contact the IT helpdesk for password reset</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+                                    data-bs-target="#faq6">
+                                How do I update my profile information?
+                            </button>
+                        </h2>
+                        <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                To update your profile:
+                                <ol>
+                                    <li>Log in to your account</li>
+                                    <li>Go to your Dashboard</li>
+                                    <li>Click "Edit Profile"</li>
+                                    <li>Update your information</li>
+                                    <li>Save changes</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr>
+
+                <h3 class="mt-5">Still Need Help?</h3>
+                <div class="alert alert-info" role="alert">
+                    <i class="bi bi-info-circle"></i> 
+                    If you couldn't find the answer you're looking for, please contact:
+                    <ul class="mb-0 mt-2">
+                        <li><strong>Email:</strong> hostel@tau.edu.ng</li>
+                        <li><strong>Phone:</strong> +234 (0) XXX XXX XXXX</li>
+                        <li><strong>Office Hours:</strong> Monday - Friday, 9:00 AM - 5:00 PM</li>
+                        <li><strong>Location:</strong> Hostel Administration Office, Main Campus</li>
+                    </ul>
+                </div>
+
+                <h3 class="mt-5">Quick Links</h3>
+                <div class="row">
+                    <div class="col-md-6">
+                        <a href="{{ url_for('hostels.list_hostels') }}" class="btn btn-outline-primary btn-lg w-100 mb-2">
+                            <i class="bi bi-building"></i> Browse Hostels
+                        </a>
+                    </div>
+                    <div class="col-md-6">
+                        <a href="{{ url_for('allocations.my_allocation') }}" class="btn btn-outline-success btn-lg w-100 mb-2">
+                            <i class="bi bi-house-door"></i> My Allocation
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

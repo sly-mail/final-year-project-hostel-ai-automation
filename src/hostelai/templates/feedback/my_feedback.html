@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}My Feedback - TAU Hostel Portal{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center">
+            <h1><i class="bi bi-chat-left-text"></i> My Feedback</h1>
+            <a href="{{ url_for('feedback.submit_feedback') }}" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Submit Feedback
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        {% if feedbacks %}
+        <div class="card shadow-lg">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Your Feedback Submissions</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Hostel</th>
+                                <th>Feedback</th>
+                                <th>Status</th>
+                                <th>Submitted Date</th>
+                                <th>Response</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for fb in feedbacks %}
+                            <tr>
+                                <td>{{ fb.hostel.name if fb.hostel else 'N/A' }}</td>
+                                <td>{{ fb.feedback_text[:40] }}...</td>
+                                <td>
+                                    {% if fb.feedback_status == 'pending' %}
+                                    <span class="badge bg-warning">Pending</span>
+                                    {% elif fb.feedback_status == 'reviewed' %}
+                                    <span class="badge bg-info">Reviewed</span>
+                                    {% else %}
+                                    <span class="badge bg-success">Addressed</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ fb.feedback_date.strftime('%Y-%m-%d') if fb.feedback_date else 'N/A' }}</td>
+                                <td>
+                                    {% if fb.response_text %}
+                                    <i class="bi bi-check-circle text-success"></i>
+                                    {% else %}
+                                    <i class="bi bi-hourglass-split text-warning"></i>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <a href="{{ url_for('feedback.feedback_detail', feedback_id=fb.id) }}" class="btn btn-sm btn-primary">
+                                        <i class="bi bi-eye"></i> Details
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="card shadow-lg text-center">
+            <div class="card-body py-5">
+                <i class="bi bi-chat-left-quote display-1 text-muted mb-3"></i>
+                <h4>No Feedback Yet</h4>
+                <p class="text-muted">You haven't submitted any feedback yet.</p>
+                <a href="{{ url_for('feedback.submit_feedback') }}" class="btn btn-primary btn-lg mt-3">
+                    <i class="bi bi-plus-circle"></i> Submit Feedback
+                </a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

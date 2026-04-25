@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Rooms - {{ hostel.name }} - TAU Hostel Portal{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <a href="{{ url_for('hostels.hostel_detail', hostel_id=hostel.id) }}" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Back to Hostel
+        </a>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card shadow-lg">
+            <div class="card-header bg-primary text-white">
+                <h2 class="mb-0"><i class="bi bi-door-closed"></i> Rooms in {{ hostel.name }}</h2>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Room Name</th>
+                                <th>Type</th>
+                                <th>Capacity</th>
+                                <th>Available Beds</th>
+                                <th>Occupancy</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in room_data %}
+                            <tr>
+                                <td>
+                                    <strong>{{ item.room.name }}</strong>
+                                </td>
+                                <td>{{ item.room.room_type.name if item.room.room_type else 'N/A' }}</td>
+                                <td>{{ item.total_capacity }}</td>
+                                <td>
+                                    <span class="badge bg-success">{{ item.available_beds }}</span>
+                                </td>
+                                <td>
+                                    <div class="progress" style="height: 20px;">
+                                        <div class="progress-bar" role="progressbar" 
+                                             style="width: {{ (100 - (item.available_beds / item.total_capacity * 100))|round(1) }}%">
+                                            {{ item.occupancy }}
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    {% if item.available_beds > 0 %}
+                                    <span class="badge bg-success">Available</span>
+                                    {% else %}
+                                    <span class="badge bg-danger">Full</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <a href="{{ url_for('rooms.room_detail', room_id=item.room.id) }}" class="btn btn-sm btn-primary">
+                                        <i class="bi bi-eye"></i> View
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

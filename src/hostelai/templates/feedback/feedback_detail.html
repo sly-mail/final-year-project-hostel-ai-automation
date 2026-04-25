@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}Feedback Details - TAU Hostel Portal{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <a href="{{ url_for('feedback.list_feedback') }}" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Back to Feedback
+        </a>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-8">
+        <div class="card shadow-lg mb-4">
+            <div class="card-header bg-primary text-white">
+                <h2 class="mb-0"><i class="bi bi-chat-quote"></i> Feedback Details</h2>
+            </div>
+            <div class="card-body">
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <h5>Feedback Information</h5>
+                        <ul class="list-unstyled">
+                            <li><strong>Hostel:</strong> {{ feedback.hostel.name if feedback.hostel else 'N/A' }}</li>
+                            <li><strong>Student:</strong> {{ feedback.student.name if feedback.student else 'N/A' }}</li>
+                            <li><strong>Submitted Date:</strong> {{ feedback.feedback_date.strftime('%Y-%m-%d %H:%M') if feedback.feedback_date else 'N/A' }}</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Status</h5>
+                        <ul class="list-unstyled">
+                            <li><strong>Feedback Status:</strong>
+                                {% if feedback.feedback_status == 'pending' %}
+                                <span class="badge bg-warning">Pending</span>
+                                {% elif feedback.feedback_status == 'reviewed' %}
+                                <span class="badge bg-info">Reviewed</span>
+                                {% else %}
+                                <span class="badge bg-success">Addressed</span>
+                                {% endif %}
+                            </li>
+                            <li><strong>Response Status:</strong>
+                                {% if feedback.response_status == 'pending' %}
+                                <span class="badge bg-warning">Pending</span>
+                                {% elif feedback.response_status == 'completed' %}
+                                <span class="badge bg-success">Completed</span>
+                                {% else %}
+                                <span class="badge bg-secondary">Not Started</span>
+                                {% endif %}
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <hr>
+
+                <h5>Feedback Content</h5>
+                <div class="alert alert-light border">
+                    {{ feedback.feedback_text }}
+                </div>
+
+                {% if feedback.response_text %}
+                <hr>
+
+                <h5>Response from Management</h5>
+                <div class="alert alert-info border">
+                    {{ feedback.response_text }}
+                </div>
+                <p class="text-muted small">
+                    <strong>Response Date:</strong> {{ feedback.response_date.strftime('%Y-%m-%d %H:%M') if feedback.response_date else 'N/A' }}
+                </p>
+                {% else %}
+                <hr>
+
+                <div class="alert alert-warning" role="alert">
+                    <i class="bi bi-info-circle"></i> <strong>No response yet.</strong> Management is reviewing your feedback.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-lg">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">Summary</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled">
+                    <li class="mb-3">
+                        <strong><i class="bi bi-building"></i> Hostel:</strong>
+                        <p>{{ feedback.hostel.name if feedback.hostel else 'N/A' }}</p>
+                    </li>
+                    <li class="mb-3">
+                        <strong><i class="bi bi-person"></i> Submitted by:</strong>
+                        <p>{{ feedback.student.name if feedback.student else 'N/A' }}</p>
+                    </li>
+                    <li class="mb-3">
+                        <strong><i class="bi bi-calendar"></i> Date:</strong>
+                        <p>{{ feedback.feedback_date.strftime('%B %d, %Y') if feedback.feedback_date else 'N/A' }}</p>
+                    </li>
+                    <li>
+                        <strong><i class="bi bi-flag"></i> Status:</strong>
+                        <p>
+                            {% if feedback.feedback_status == 'pending' %}
+                            <span class="badge bg-warning">Pending Review</span>
+                            {% elif feedback.feedback_status == 'reviewed' %}
+                            <span class="badge bg-info">Under Review</span>
+                            {% else %}
+                            <span class="badge bg-success">Addressed</span>
+                            {% endif %}
+                        </p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

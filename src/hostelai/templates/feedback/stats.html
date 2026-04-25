@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}Feedback Statistics - TAU Hostel Portal{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h1><i class="bi bi-graph-up"></i> Feedback Statistics</h1>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card shadow-lg text-center">
+            <div class="card-body">
+                <i class="bi bi-chat-left display-4 text-primary"></i>
+                <h6 class="card-title mt-3">Total Feedback</h6>
+                <p class="display-5 fw-bold">{{ stats.total_feedback }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-lg text-center">
+            <div class="card-body">
+                <i class="bi bi-hourglass-split display-4 text-warning"></i>
+                <h6 class="card-title mt-3">Pending</h6>
+                <p class="display-5 fw-bold text-warning">{{ stats.pending }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-lg text-center">
+            <div class="card-body">
+                <i class="bi bi-bookmark-check display-4 text-info"></i>
+                <h6 class="card-title mt-3">Reviewed</h6>
+                <p class="display-5 fw-bold text-info">{{ stats.reviewed }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-lg text-center">
+            <div class="card-body">
+                <i class="bi bi-check-circle display-4 text-success"></i>
+                <h6 class="card-title mt-3">Addressed</h6>
+                <p class="display-5 fw-bold text-success">{{ stats.addressed }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card shadow-lg">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Feedback Status Distribution</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-4">
+                    <h6>Pending</h6>
+                    <div class="progress mb-3" style="height: 25px;">
+                        <div class="progress-bar bg-warning" role="progressbar" 
+                             style="width: {{ (stats.pending / stats.total_feedback * 100) if stats.total_feedback > 0 else 0 }}%">
+                            {{ stats.pending }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <h6>Reviewed</h6>
+                    <div class="progress mb-3" style="height: 25px;">
+                        <div class="progress-bar bg-info" role="progressbar" 
+                             style="width: {{ (stats.reviewed / stats.total_feedback * 100) if stats.total_feedback > 0 else 0 }}%">
+                            {{ stats.reviewed }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <h6>Addressed</h6>
+                    <div class="progress mb-3" style="height: 25px;">
+                        <div class="progress-bar bg-success" role="progressbar" 
+                             style="width: {{ (stats.addressed / stats.total_feedback * 100) if stats.total_feedback > 0 else 0 }}%">
+                            {{ stats.addressed }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-lg">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">Summary</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled">
+                    <li class="mb-2">
+                        <strong><i class="bi bi-chat-left"></i> Total:</strong>
+                        <span class="float-end fw-bold">{{ stats.total_feedback }}</span>
+                    </li>
+                    <li class="mb-2">
+                        <strong><i class="bi bi-hourglass-split"></i> Pending:</strong>
+                        <span class="float-end fw-bold text-warning">{{ stats.pending }}</span>
+                    </li>
+                    <li class="mb-2">
+                        <strong><i class="bi bi-bookmark-check"></i> Reviewed:</strong>
+                        <span class="float-end fw-bold text-info">{{ stats.reviewed }}</span>
+                    </li>
+                    <li>
+                        <strong><i class="bi bi-check-circle"></i> Addressed:</strong>
+                        <span class="float-end fw-bold text-success">{{ stats.addressed }}</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}Room Statistics - {{ room.name }} - TAU Hostel Portal{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <a href="{{ url_for('rooms.room_detail', room_id=room.id) }}" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Back to Room
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card shadow-lg mb-4">
+            <div class="card-header bg-primary text-white">
+                <h2 class="mb-0"><i class="bi bi-graph-up"></i> Room Statistics</h2>
+            </div>
+            <div class="card-body">
+                <h5>Occupancy Overview</h5>
+                <div class="row text-center mb-4">
+                    <div class="col-md-3">
+                        <div class="card bg-light">
+                            <div class="card-body">
+                                <i class="bi bi-door-closed display-4 text-primary"></i>
+                                <h6 class="card-title mt-2">Total Capacity</h6>
+                                <p class="display-6 fw-bold">{{ stats.total_capacity }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card bg-light">
+                            <div class="card-body">
+                                <i class="bi bi-person-check display-4 text-success"></i>
+                                <h6 class="card-title mt-2">Occupied</h6>
+                                <p class="display-6 fw-bold text-success">{{ stats.occupied_beds }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card bg-light">
+                            <div class="card-body">
+                                <i class="bi bi-person-x display-4 text-info"></i>
+                                <h6 class="card-title mt-2">Available</h6>
+                                <p class="display-6 fw-bold text-info">{{ stats.available_beds }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card bg-light">
+                            <div class="card-body">
+                                <i class="bi bi-percent display-4 text-warning"></i>
+                                <h6 class="card-title mt-2">Occupancy</h6>
+                                <p class="display-6 fw-bold">{{ stats.occupancy_rate }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr>
+
+                <h5>Occupancy Progress</h5>
+                <div class="progress mb-2" style="height: 30px;">
+                    <div class="progress-bar progress-bar-striped" role="progressbar" 
+                         style="width: {{ stats.occupancy_rate|replace('%', '') }}%"
+                         aria-valuenow="{{ stats.occupancy_rate|replace('%', '') }}" 
+                         aria-valuemin="0" aria-valuemax="100">
+                        {{ stats.occupancy_rate }}
+                    </div>
+                </div>
+
+                <p class="text-muted">
+                    <small>{{ stats.occupied_beds }} out of {{ stats.total_capacity }} beds occupied</small>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-lg">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">Room Details</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled">
+                    <li class="mb-3">
+                        <strong><i class="bi bi-door-closed"></i> Room Name:</strong>
+                        <p>{{ room.name }}</p>
+                    </li>
+                    <li class="mb-3">
+                        <strong><i class="bi bi-bookmark"></i> Room Type:</strong>
+                        <p>{{ stats.room_type }}</p>
+                    </li>
+                    <li class="mb-3">
+                        <strong><i class="bi bi-building"></i> Hostel:</strong>
+                        <p>{{ stats.hostel.name if stats.hostel else 'N/A' }}</p>
+                    </li>
+                    <li>
+                        <strong><i class="bi bi-percent"></i> Occupancy Rate:</strong>
+                        <p class="fs-5 fw-bold">{{ stats.occupancy_rate }}</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
