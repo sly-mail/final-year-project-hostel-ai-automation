@@ -1,0 +1,130 @@
+Backend routes (Flask blueprints)
+
+Main blueprint (no prefix)
+- GET / -> main.home (renders home.html)
+- GET /dashboard -> main.dashboard (renders dashboard.html)
+- GET /about -> main.about (renders about.html)
+- GET /help -> main.help (renders help.html)
+- GET /admin -> main.admin_dashboard (renders admin/admin_dashboard.html)
+
+Auth blueprint (prefix /auth)
+- GET, POST /auth/login -> auth.login (renders login.html)
+- GET, POST /auth/register -> auth.register (renders register.html)
+- GET /auth/logout -> auth.logout
+
+Hostels blueprint (prefix /hostels)
+- GET /hostels/ -> hostels.list_hostels (renders hostels/list_hostels.html)
+- GET /hostels/<int:hostel_id> -> hostels.hostel_detail (renders hostels/hostel_detail.html)
+- GET /hostels/<int:hostel_id>/rooms -> hostels.hostel_rooms (renders hostels/hostel_rooms.html)
+- GET /hostels/<int:hostel_id>/availability -> hostels.hostel_availability (renders hostels/availability.html)
+
+Rooms blueprint (prefix /rooms)
+- GET /rooms/ -> rooms.list_rooms (renders rooms/list_rooms.html)
+- GET /rooms/<int:room_id> -> rooms.room_detail (renders rooms/room_detail.html)
+- GET /rooms/<int:room_id>/bedspaces -> rooms.room_bedspaces (renders rooms/bedspaces.html)
+- GET /rooms/<int:room_id>/stats -> rooms.room_stats (renders rooms/room_stats.html)
+
+Allocations blueprint (prefix /allocations)
+- GET /allocations/apply -> allocations.apply_allocation (renders allocations/apply.html)
+- POST /allocations/apply -> allocations.submit_allocation (form submit)
+# The following routes are defined in routes.txt but were missing from the implementation.
+# They are being added to allocations.py to resolve BuildErrors.
+- GET /allocations/ -> allocations.list_allocations
+- GET /allocations/my-allocation -> allocations.my_allocation
+- GET /allocations/hostel/<int:hostel_id> -> allocations.hostel_allocations
+- GET /allocations/<int:allocation_id> -> allocations.allocation_detail
+
+Maintenance blueprint (prefix /maintenance)
+- GET /maintenance/ -> maintenance.list_maintenance (renders maintenance/list_maintenance.html)
+- GET /maintenance/my-reports -> maintenance.my_reports (renders maintenance/my_reports.html)
+- GET, POST /maintenance/report -> maintenance.report_issue (renders maintenance/report_issue.html)
+- GET /maintenance/<int:report_id> -> maintenance.report_detail (renders maintenance/report_detail.html)
+- GET /maintenance/hostel/<int:hostel_id> -> maintenance.hostel_maintenance (renders maintenance/hostel_maintenance.html)
+- GET /maintenance/stats -> maintenance.maintenance_stats (renders maintenance/stats.html)
+
+Feedback blueprint (prefix /feedback)
+- GET /feedback/ -> feedback.list_feedback (renders feedback/list_feedback.html)
+- GET /feedback/my-feedback -> feedback.my_feedback (renders feedback/my_feedback.html)
+- GET, POST /feedback/submit -> feedback.submit_feedback (renders feedback/submit_feedback.html)
+- GET /feedback/<int:feedback_id> -> feedback.feedback_detail (renders feedback/feedback_detail.html)
+- GET /feedback/hostel/<int:hostel_id> -> feedback.hostel_feedback (renders feedback/hostel_feedback.html)
+- GET /feedback/stats -> feedback.feedback_stats (renders feedback/stats.html)
+
+Frontend URL references in templates
+
+Common static reference
+- {{ url_for('static', filename='css/style.css') }} in home.html and login.html
+
+Login and auth templates
+- login.html POST form action -> {{ url_for('auth.login') }}
+- login.html link -> {{ url_for('auth.register') }}
+
+Help page
+- help.html link -> {{ url_for('hostels.list_hostels') }}
+- help.html link -> {{ url_for('allocations.my_allocation') }}
+
+Hostels templates
+- hostels/list_hostels.html -> hostels.hostel_detail(hostel_id=hostel.id)
+- hostels/list_hostels.html -> hostels.hostel_rooms(hostel_id=hostel.id)
+- hostels/hostel_rooms.html -> hostels.hostel_detail(hostel_id=hostel.id)
+- hostels/hostel_rooms.html -> rooms.room_detail(room_id=item.room.id)
+- hostels/hostel_detail.html -> hostels.list_hostels
+- hostels/hostel_detail.html -> hostels.hostel_rooms(hostel_id=hostel.id)
+- hostels/hostel_detail.html -> hostels.hostel_availability(hostel_id=hostel.id)
+- hostels/hostel_detail.html -> maintenance.hostel_maintenance(hostel_id=hostel.id)
+- hostels/hostel_detail.html -> allocations.apply_allocation
+- hostels/hostel_detail.html -> feedback.submit_feedback
+
+Feedback templates
+- feedback/submit_feedback.html -> feedback.my_feedback
+- feedback/submit_feedback.html POST action -> feedback.submit_feedback
+- feedback/my_feedback.html -> feedback.submit_feedback
+- feedback/my_feedback.html -> feedback.feedback_detail(feedback_id=fb.id)
+- feedback/list_feedback.html -> feedback.submit_feedback
+- feedback/list_feedback.html -> feedback.feedback_detail(feedback_id=fb.id)
+- feedback/feedback_detail.html -> feedback.list_feedback
+- feedback/hostel_feedback.html -> hostels.hostel_detail(hostel_id=hostel.id)
+- feedback/hostel_feedback.html -> feedback.feedback_detail(feedback_id=fb.id)
+
+Maintenance templates
+- maintenance/report_issue.html -> maintenance.my_reports
+- maintenance/report_issue.html POST action -> maintenance.report_issue
+- maintenance/my_reports.html -> maintenance.report_issue
+- maintenance/my_reports.html -> maintenance.report_detail(report_id=report.id)
+- maintenance/list_maintenance.html -> maintenance.report_issue
+- maintenance/list_maintenance.html -> maintenance.report_detail(report_id=report.id)
+- maintenance/report_detail.html -> maintenance.list_maintenance
+- maintenance/hostel_maintenance.html -> hostels.hostel_detail(hostel_id=hostel.id)
+- maintenance/hostel_maintenance.html -> maintenance.report_detail(report_id=report.id)
+
+Rooms templates
+- rooms/bedspaces.html -> rooms.room_detail(room_id=room.id)
+- rooms/bedspaces.html -> allocations.apply_allocation
+- rooms/list_rooms.html -> rooms.room_detail(room_id=item.room.id)
+- rooms/list_rooms.html -> rooms.room_bedspaces(room_id=item.room.id)
+- rooms/room_detail.html -> rooms.list_rooms
+- rooms/room_detail.html -> rooms.room_bedspaces(room_id=room.id)
+- rooms/room_detail.html -> rooms.room_stats(room_id=room.id)
+- rooms/room_detail.html -> allocations.apply_allocation
+- rooms/room_stats.html -> rooms.room_detail(room_id=room.id)
+
+Allocations templates
+- allocations/my_allocation.html -> hostels.hostel_detail(hostel_id=allocation.hostel.id)
+- allocations/my_allocation.html -> rooms.room_detail(room_id=allocation.room.id)
+- allocations/my_allocation.html -> maintenance.report_issue
+- allocations/my_allocation.html -> feedback.submit_feedback
+- allocations/my_allocation.html -> allocations.apply_allocation
+- allocations/apply.html -> allocations.my_allocation
+- allocations/apply.html POST action -> allocations.submit_allocation
+- allocations/apply.html -> hostels.list_hostels
+- allocations/hostel_allocations.html -> hostels.hostel_detail(hostel_id=hostel.id)
+- allocations/hostel_allocations.html -> allocations.allocation_detail(allocation_id=allocation.id)
+- allocations/list_allocations.html -> allocations.allocation_detail(allocation_id=allocation.id)
+- allocations/allocation_detail.html -> allocations.list_allocations
+
+Admin template
+- admin/admin_dashboard.html -> hostels.hostel_detail(hostel_id=hostel.id)
+- admin/admin_dashboard.html -> hostels.list_hostels
+- admin/admin_dashboard.html -> allocations.list_allocations
+- admin/admin_dashboard.html -> maintenance.list_maintenance
+- admin/admin_dashboard.html -> feedback.list_feedback
